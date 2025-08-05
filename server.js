@@ -2,15 +2,13 @@ const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 const path = require('path');
-// Use mock database for deployment testing
-const connectDB = process.env.NODE_ENV === 'production' && !process.env.MONGODB_URI 
-  ? require('./config/database-mock')
-  : require('./config/database');
+// Always use mock database for Vercel deployment
+const connectDB = require('./config/database-mock');
 
 const app = express();
 const PORT = process.env.PORT || 3010;
 
-// Connect to MongoDB
+// Connect to Mock Database (no real MongoDB needed)
 connectDB();
 
 // Middleware
@@ -28,11 +26,11 @@ app.get('/', (req, res) => {
   res.render('index', { title: 'Daily Reflect - Habit Tracker' });
 });
 
-// API Routes
-app.use('/api/todos', require('./routes/todos'));
-app.use('/api/habits', require('./routes/habits'));
-app.use('/api/reflections', require('./routes/reflections'));
-app.use('/api/statistics', require('./routes/statistics'));
+// API Routes (using mock data)
+app.use('/api/todos', require('./routes/todos-mock'));
+// app.use('/api/habits', require('./routes/habits'));
+// app.use('/api/reflections', require('./routes/reflections'));
+// app.use('/api/statistics', require('./routes/statistics'));
 
 // Error handling middleware
 app.use((err, req, res, next) => {
